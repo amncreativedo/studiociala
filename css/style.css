@@ -298,7 +298,7 @@ section { position: relative; }
 .hero__text .display span { color: var(--olive); display: block; }
 .hero__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 6px; }
 /* adres w drobnym, cienkim kroju jak link „Napisz na Instagramie” */
-.hero__address { display: block; margin-top: 10px; font-family: var(--f-cond); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; color: var(--espresso); }
+.hero__address { display: block; margin-top: 2px; font-family: var(--f-cond); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; color: var(--espresso); }
 .hero__media { position: relative; margin: 0; padding: 0 0 22px 22px; max-width: 460px; width: 100%; justify-self: end; }
 .hero__block { position: absolute; left: 0; bottom: 0; width: 62%; height: 56%; background: var(--sand); }
 .hero__photo { position: relative; aspect-ratio: 4 / 5; }
