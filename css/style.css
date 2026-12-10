@@ -223,7 +223,11 @@ section { position: relative; }
 .hero { padding: calc(var(--header-h) + 28px) 0 0; overflow: hidden; }
 /* --- cienie liści w hero (komorebi) --- */
 .hero { --shade: #4A3B30; isolation: isolate; }
-.komorebi { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.komorebi { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.hero__grid { z-index: 1; }
+/* nad ruchomymi cieniami tekst w hero jest ciemniejszy, żeby zawsze był czytelny */
+.hero .label { color: #3B3A1E; }
+.hero .lead { color: var(--espresso); }
 .kom {
   position: absolute; display: block;
   background: var(--shade);
@@ -236,34 +240,34 @@ section { position: relative; }
 /* korona drzewa: szeroka, bardzo blada plama światła, która powoli przesuwa się w bok */
 .kom--canopy {
   --depth: 6;
-  top: -14%; left: -15%; width: 130%; height: auto; aspect-ratio: 16 / 9;
+  top: -18%; left: -12%; width: 124%; height: auto; aspect-ratio: 16 / 9;
   -webkit-mask-image: url("../img/kom-korona.webp"); mask-image: url("../img/kom-korona.webp");
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-  opacity: .32;
+  opacity: .56;
   animation: canopy-drift 46s ease-in-out infinite alternate, light-breathe 13s ease-in-out infinite alternate;
 }
 /* gałązka z prawego górnego rogu: kołysze się jak na wietrze */
 .kom--branch {
   --depth: 14;
-  top: -14%; right: -12%; width: 62%; height: 115%;
+  top: -16%; right: -10%; width: 78%; height: 135%;
   -webkit-mask-image: url("../img/kom-galaz.webp"); mask-image: url("../img/kom-galaz.webp");
   -webkit-mask-position: right top; mask-position: right top;
   transform-origin: 100% 0;
-  opacity: .5;
+  opacity: .8;
   animation: branch-sway 9s ease-in-out infinite alternate;
 }
 /* liść palmy z lewego dolnego rogu: wolniej i w przeciwnym rytmie */
 .kom--palm {
   --depth: 22;
-  bottom: -26%; left: -18%; width: 52%; height: 95%;
+  bottom: -22%; left: -14%; width: 66%; height: 118%;
   -webkit-mask-image: url("../img/kom-palma.webp"); mask-image: url("../img/kom-palma.webp");
   -webkit-mask-position: left bottom; mask-position: left bottom;
   transform-origin: 0 100%;
-  opacity: .34;
+  opacity: .62;
   animation: palm-sway 13s ease-in-out -4s infinite alternate;
 }
 @keyframes canopy-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(5%, 2%, 0) scale(1.04); } }
-@keyframes light-breathe { 0% { opacity: .26; } 50% { opacity: .36; } 100% { opacity: .29; } }
+@keyframes light-breathe { 0% { opacity: .5; } 50% { opacity: .68; } 100% { opacity: .56; } }
 @keyframes branch-sway {
   0%   { transform: rotate(-1.6deg) skewX(.6deg); }
   35%  { transform: rotate(1.2deg) skewX(-.4deg); }
@@ -276,8 +280,8 @@ section { position: relative; }
   100% { transform: rotate(.8deg) translateY(.5%); }
 }
 @media (max-width: 639px) {
-  .kom--branch { width: 92%; right: -30%; height: 80%; opacity: .45; }
-  .kom--palm { width: 85%; left: -35%; bottom: -12%; height: 60%; opacity: .28; }
+  .kom--branch { width: 120%; right: -38%; height: 85%; opacity: .7; }
+  .kom--palm { width: 115%; left: -40%; bottom: -8%; height: 65%; opacity: .55; }
   .kom--canopy { width: 300%; left: -90%; top: -6%; }
 }
 .hero__grid { position: relative; display: grid; gap: 40px; padding-bottom: 56px; }
