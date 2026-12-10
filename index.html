@@ -60,6 +60,7 @@
     <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l1-4h-4V7.5c0-.6.4-1 1-1h3z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/></symbol>
@@ -413,12 +414,12 @@
     <div class="contact__grid">
       <div class="contact__info">
         <ul class="contact__list">
-          <li><a href="tel:+48530111836"><small>Telefon</small><b>530 111 836</b></a></li>
-          <li><a href="https://ig.me/m/_studiociala" target="_blank" rel="noopener"><small>Instagram</small><b>@_studiociala</b></a></li>
-          <li><a href="https://m.me/agata.jankowska.5458" target="_blank" rel="noopener"><small>Messenger</small><b>Agata Jankowska</b></a></li>
-          <li><a href="mailto:kontakt@studiociala.pl"><small>E-mail</small><b>kontakt@studiociala.pl</b></a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=ul.+Jana+Dekana+8%2C+64-100+Leszno" target="_blank" rel="noopener"><small>Adres</small><b>ul. Jana Dekana 8, 64-100 Leszno · wyznacz trasę</b></a></li>
-          <li><div><small>Godziny</small><b>Ustalane indywidualnie – zadzwoń lub napisz</b></div></li>
+          <li><a href="tel:+48530111836"><span class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Telefon</small><b>530 111 836</b></span></a></li>
+          <li><a href="https://ig.me/m/_studiociala" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span><small>Instagram</small><b>@_studiociala</b></span></a></li>
+          <li><a href="https://m.me/agata.jankowska.5458" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true"><use href="#i-msg"/></svg></span><span><small>Messenger</small><b>Agata Jankowska</b></span></a></li>
+          <li><a href="mailto:kontakt@studiociala.pl"><span class="ic"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>E-mail</small><b>kontakt@studiociala.pl</b></span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=ul.+Jana+Dekana+8%2C+64-100+Leszno" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Adres</small><b>ul. Jana Dekana 8, 64-100 Leszno</b></span></a></li>
+          <li><div><span class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span><small>Godziny</small><b>Ustalane indywidualnie – zadzwoń lub napisz</b></span></div></li>
         </ul>
         <div class="map" id="map">
           <div class="map__ph" id="map-ph">
@@ -426,6 +427,10 @@
             <span>Mapa Google ładuje się po zgodzie na pliki cookies funkcjonalne.</span>
             <button class="btn" type="button" data-consent-map>Pokaż mapę</button>
           </div>
+        </div>
+        <div class="map__route">
+          <span>Studio Ciała · ul. Jana Dekana 8, 64-100 Leszno</span>
+          <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.+Jana+Dekana+8%2C+64-100+Leszno" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Wyznacz trasę</a>
         </div>
       </div>
 
@@ -473,7 +478,12 @@
       </div>
       <div>
         <h2>Social media</h2>
-        <ul><li><a href="https://www.instagram.com/_studiociala/" target="_blank" rel="noopener">Instagram @_studiociala</a></li><li><a href="https://www.instagram.com/agata.jankowskaa/" target="_blank" rel="noopener">Instagram @agata.jankowskaa</a></li><li><a href="https://www.facebook.com/agata.jankowska.5458" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://rehaplanner.com/" target="_blank" rel="noopener">Reha Planner</a></li></ul>
+        <ul class="socials">
+          <li><a href="https://www.instagram.com/_studiociala/" target="_blank" rel="noopener" aria-label="Instagram Studio Ciała: @_studiociala"><svg aria-hidden="true"><use href="#i-ig"/></svg>@_studiociala</a></li>
+          <li><a href="https://www.instagram.com/agata.jankowskaa/" target="_blank" rel="noopener" aria-label="Instagram Agaty: @agata.jankowskaa"><svg aria-hidden="true"><use href="#i-ig"/></svg>@agata.jankowskaa</a></li>
+          <li><a href="https://www.facebook.com/agata.jankowska.5458" target="_blank" rel="noopener" aria-label="Facebook: Agata Jankowska"><svg aria-hidden="true"><use href="#i-fb"/></svg>Agata Jankowska</a></li>
+          <li><a href="https://rehaplanner.com/" target="_blank" rel="noopener" aria-label="Reha Planner – strona aplikacji"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2.5" width="12" height="19"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor" stroke="none"/></svg>Reha Planner</a></li>
+        </ul>
       </div>
     </div>
     <div class="footer__bottom">
