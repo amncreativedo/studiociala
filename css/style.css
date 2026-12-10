@@ -222,12 +222,19 @@ section { position: relative; }
    ========================================================= */
 .hero { padding: calc(var(--header-h) + 28px) 0 0; overflow: hidden; }
 /* --- cienie liści w hero (komorebi) --- */
-.hero { --shade: #4A3B30; isolation: isolate; }
+.hero, .about-sec { --shade: #4A3B30; isolation: isolate; }
+.about-sec { overflow: hidden; }
+.komorebi--mirror { transform: scaleX(-1); }
+.about__grid { position: relative; z-index: 1; }
 .komorebi { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .hero__grid { z-index: 1; }
 /* nad ruchomymi cieniami tekst w hero jest ciemniejszy, żeby zawsze był czytelny */
 .hero .label { color: #3B3A1E; }
 .hero .lead { color: var(--espresso); }
+.about-sec .label { color: #3B3A1E; }
+.about-sec .about__text > p, .about-sec .certs li { color: var(--espresso); }
+.about-sec .h2 { color: #4F4D29; }
+.about-sec .about__quote { color: #3B3A1E; font-weight: 400; }
 .kom {
   position: absolute; display: block;
   background: var(--shade);
