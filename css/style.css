@@ -244,7 +244,7 @@ section { position: relative; }
   -webkit-mask-image: url("../img/kom-korona.webp"); mask-image: url("../img/kom-korona.webp");
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   opacity: .56;
-  animation: canopy-drift 46s ease-in-out infinite alternate, light-breathe 13s ease-in-out infinite alternate;
+  animation: canopy-drift 22s ease-in-out infinite alternate, light-breathe 7s ease-in-out infinite alternate;
 }
 /* gałązka z prawego górnego rogu: kołysze się jak na wietrze */
 .kom--branch {
@@ -254,7 +254,7 @@ section { position: relative; }
   -webkit-mask-position: right top; mask-position: right top;
   transform-origin: 100% 0;
   opacity: .8;
-  animation: branch-sway 9s ease-in-out infinite alternate;
+  animation: branch-sway 5.5s ease-in-out infinite alternate;
 }
 /* liść palmy z lewego dolnego rogu: wolniej i w przeciwnym rytmie */
 .kom--palm {
@@ -264,20 +264,20 @@ section { position: relative; }
   -webkit-mask-position: left bottom; mask-position: left bottom;
   transform-origin: 0 100%;
   opacity: .62;
-  animation: palm-sway 13s ease-in-out -4s infinite alternate;
+  animation: palm-sway 7.5s ease-in-out -3s infinite alternate;
 }
-@keyframes canopy-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(5%, 2%, 0) scale(1.04); } }
-@keyframes light-breathe { 0% { opacity: .5; } 50% { opacity: .68; } 100% { opacity: .56; } }
+@keyframes canopy-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(9%, 3.5%, 0) scale(1.07); } }
+@keyframes light-breathe { 0% { opacity: .46; } 50% { opacity: .72; } 100% { opacity: .54; } }
 @keyframes branch-sway {
-  0%   { transform: rotate(-1.6deg) skewX(.6deg); }
-  35%  { transform: rotate(1.2deg) skewX(-.4deg); }
-  65%  { transform: rotate(-.4deg) skewX(.2deg); }
-  100% { transform: rotate(2.2deg) skewX(-.8deg); }
+  0%   { transform: rotate(-3deg) skewX(1deg) translateX(0); }
+  35%  { transform: rotate(2.2deg) skewX(-.8deg) translateX(-1.5%); }
+  65%  { transform: rotate(-.8deg) skewX(.4deg) translateX(.5%); }
+  100% { transform: rotate(3.8deg) skewX(-1.4deg) translateX(-2%); }
 }
 @keyframes palm-sway {
-  0%   { transform: rotate(1.4deg) translateY(0); }
-  50%  { transform: rotate(-1.8deg) translateY(-1%); }
-  100% { transform: rotate(.8deg) translateY(.5%); }
+  0%   { transform: rotate(2.6deg) translate(0, 0); }
+  50%  { transform: rotate(-3.2deg) translate(1.5%, -2%); }
+  100% { transform: rotate(1.4deg) translate(-.5%, 1%); }
 }
 @media (max-width: 639px) {
   .kom--branch { width: 120%; right: -38%; height: 85%; opacity: .7; }
@@ -286,9 +286,11 @@ section { position: relative; }
 }
 .hero__grid { position: relative; display: grid; gap: 40px; padding-bottom: 56px; }
 .hero__text { display: flex; flex-direction: column; gap: 22px; }
-.hero__text .display { color: var(--espresso); }
-.hero__text .display span { color: var(--olive); }
-.hero__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 6px; }
+.hero__text .display { color: var(--espresso); font-size: clamp(28px, 7vw, 50px); }
+.hero__name { font-family: var(--f-wide); font-weight: 400; text-transform: uppercase; letter-spacing: .14em; font-size: clamp(15px, 3.6vw, 19px); color: var(--espresso); margin-top: -8px; }
+.hero__text .display span { color: var(--olive); display: block; }
+.hero__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 4px; }
+.hero__actions .link-arrow svg { width: 17px; height: 17px; }
 .hero__media { position: relative; margin: 0; padding: 0 0 22px 22px; max-width: 460px; width: 100%; justify-self: end; }
 .hero__block { position: absolute; left: 0; bottom: 0; width: 62%; height: 56%; background: var(--sand); }
 .hero__photo { position: relative; aspect-ratio: 4 / 5; }
@@ -666,7 +668,7 @@ section { position: relative; }
    ========================================================= */
 @media (min-width: 640px) {
   :root { --gutter: 32px; }
-  .hero__actions { flex-direction: row; align-items: center; gap: 28px; }
+  .hero__actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 30px; }
   .facts__in { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .facts__item, .facts__item:nth-child(even) { padding: 22px 18px; border-bottom: 0; border-right: 1px solid var(--rule); }
   .facts__item:first-child { padding-left: 0; }
