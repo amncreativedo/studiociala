@@ -30,6 +30,29 @@
   function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 10); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* ---------- cienie liści w hero: delikatna paralaksa za kursorem ---------- */
+  var kom = $('#komorebi');
+  var heroEl = $('#start');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (kom && heroEl && !reduce && finePointer) {
+    var raf = 0;
+    heroEl.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var r = heroEl.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        kom.style.setProperty('--px', (-x).toFixed(3));
+        kom.style.setProperty('--py', (-y).toFixed(3));
+      });
+    });
+    heroEl.addEventListener('pointerleave', function () {
+      kom.style.setProperty('--px', 0); kom.style.setProperty('--py', 0);
+    });
+  }
+
   /* ---------- menu mobilne ---------- */
   var burger = $('.burger');
   var mobileMenu = $('#mobile-menu');

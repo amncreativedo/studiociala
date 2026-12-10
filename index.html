@@ -117,7 +117,12 @@
 
 <!-- ============ START ============ -->
 <section class="hero" id="start" aria-labelledby="hero-title">
-  <div class="leaves leaves--sway" aria-hidden="true"><img src="img/komorebi-szeroki.webp" alt="" width="1920" height="1080"></div>
+  <!-- Cienie liści (komorebi): trzy warstwy, każda porusza się w innym rytmie. Kolor cienia = var(--shade) w css. -->
+  <div class="komorebi" id="komorebi" aria-hidden="true">
+    <span class="kom kom--canopy"></span>
+    <span class="kom kom--branch"></span>
+    <span class="kom kom--palm"></span>
+  </div>
   <div class="wrap hero__grid">
     <div class="hero__text">
       <p class="label enter">Trener medyczny · Leszno</p>
