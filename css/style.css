@@ -296,8 +296,9 @@ section { position: relative; }
 .hero__text .display { color: var(--espresso); font-size: clamp(28px, 7vw, 50px); }
 .hero__name { font-family: var(--f-wide); font-weight: 400; text-transform: uppercase; letter-spacing: .14em; font-size: clamp(15px, 3.6vw, 19px); color: var(--espresso); margin-top: -8px; }
 .hero__text .display span { color: var(--olive); display: block; }
-.hero__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 4px; }
-.hero__actions .link-arrow svg { width: 17px; height: 17px; }
+.hero__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 6px; }
+/* adres w drobnym, cienkim kroju jak link „Napisz na Instagramie” */
+.hero__address { display: block; margin-top: 10px; font-family: var(--f-cond); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; color: var(--espresso); }
 .hero__media { position: relative; margin: 0; padding: 0 0 22px 22px; max-width: 460px; width: 100%; justify-self: end; }
 .hero__block { position: absolute; left: 0; bottom: 0; width: 62%; height: 56%; background: var(--sand); }
 .hero__photo { position: relative; aspect-ratio: 4 / 5; }
@@ -675,7 +676,7 @@ section { position: relative; }
    ========================================================= */
 @media (min-width: 640px) {
   :root { --gutter: 32px; }
-  .hero__actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 30px; }
+  .hero__actions { flex-direction: row; align-items: center; gap: 28px; }
   .facts__in { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .facts__item, .facts__item:nth-child(even) { padding: 22px 18px; border-bottom: 0; border-right: 1px solid var(--rule); }
   .facts__item:first-child { padding-left: 0; }
